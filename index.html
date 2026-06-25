@@ -36,6 +36,12 @@
             border-left: 4px solid #007aff;
             padding-left: 10px;
         }
+        h3 {
+            font-size: 1.05rem;
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
         p, li {
             font-size: 0.95rem;
             color: #4a4a4a;
@@ -55,10 +61,19 @@
             padding: 10px;
             text-align: left;
             font-size: 0.9rem;
+            vertical-align: top;
         }
         th {
             background-color: #f5f7fa;
             font-weight: bold;
+        }
+        .note {
+            background: #f9fafb;
+            border-left: 3px solid #93c5fd;
+            padding: 10px 14px;
+            margin: 12px 0;
+            font-size: 0.9rem;
+            color: #4b5563;
         }
         .footer-text {
             margin-top: 50px;
@@ -68,70 +83,151 @@
             border-top: 1px solid #eceff1;
             padding-top: 20px;
         }
+        a { color: #007aff; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <h1>개인정보처리방침</h1>
-    
-    <p><strong>조진우</strong>(이하 '개발자')은(는) 이용자의 개인정보를 매우 중요하게 생각하며, 관련 법령을 준수합니다. 본 개인정보처리방침은 모바일 애플리케이션 <strong>폴더 카메라</strong>(이하 '앱') 내 광고 송출 및 인앱 구독 결제 서비스 이용 시 발생할 수 있는 데이터 처리에 대해 안내해 드립니다.</p>
 
-    <h2>1. 수집하는 개인정보 항목 및 방법</h2>
-    <p>본 앱은 이용자의 민감한 개인정보(성명, 주민번호 등)를 직접 수집하거나 자체 서버에 저장하지 않습니다. 다만, 시스템 기능 제공, 광고 송출 및 인앱 구독 결제 처리를 위해 연동된 서드파티(Third-party) SDK를 통해 아래와 같은 정보가 자동으로 수집될 수 있습니다.</p>
+    <p><strong>조진우</strong>(이하 '개발자')는 이용자의 개인정보를 매우 중요하게 생각하며, 관련 법령(개인정보 보호법 등)을 준수합니다. 본 개인정보처리방침은 안드로이드 애플리케이션 <strong>폴더 카메라</strong>(이하 '앱')의 기능 사용, 광고 송출, 인앱 구독 결제 처리 등에서 발생하는 데이터 처리에 관해 안내합니다.</p>
+
+    <div class="note">
+        본 앱은 사용자가 촬영한 사진·동영상, 만든 폴더, 입력한 메모를 <strong>개발자 서버로 업로드하지 않습니다.</strong> 모든 미디어는 사용자의 기기 내부 저장소(DCIM, 앱 내부 저장소)에만 보관됩니다. 일부 부가 기능(쿠폰 검증, 사용권 동기화, 광고, 결제)에 한해 아래 명시된 범위에서 정보가 처리됩니다.
+    </div>
+
+    <h2>1. 수집·이용하는 정보 및 권한</h2>
+
+    <h3>1.1 앱이 요청하는 권한</h3>
+    <table>
+        <thead>
+            <tr><th>권한</th><th>사용 목적</th><th>저장/전송</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>카메라 (CAMERA)</td>
+                <td>사진·동영상 촬영</td>
+                <td>촬영물은 사용자 기기의 DCIM 폴더에만 저장. 외부 전송 없음.</td>
+            </tr>
+            <tr>
+                <td>마이크 (RECORD_AUDIO)</td>
+                <td>① 동영상 녹음(소리) ② 음성 셔터 트리거 단어(예: "찰칵") 학습 및 인식</td>
+                <td>녹음 원본은 저장하지 않으며, 음성에서 추출한 특징값(MFCC 계수)만 앱 내부 저장소에 저장. 외부 전송 없음.</td>
+            </tr>
+            <tr>
+                <td>사진·동영상 접근<br>(READ_MEDIA_IMAGES, READ_MEDIA_VIDEO)</td>
+                <td>폴더별 미디어 목록 표시, PDF 보고서 생성, 공유 기능</td>
+                <td>사용자의 명시적 행동(공유 버튼 탭 등) 없이는 외부 전송 없음.</td>
+            </tr>
+            <tr>
+                <td>위치 정보 (사진 EXIF)</td>
+                <td>사용자가 시스템 카메라에서 위치 기록을 켰을 경우, 사진의 EXIF에 포함된 GPS 좌표를 PDF 보고서에 표기</td>
+                <td>별도 위치 권한은 요청하지 않음. 사진 파일 내에만 존재.</td>
+            </tr>
+            <tr>
+                <td>알림 (POST_NOTIFICATIONS)</td>
+                <td>자동 일일 보고서 알림, 실패 안내</td>
+                <td>앱 내에서만 사용.</td>
+            </tr>
+            <tr>
+                <td>부팅 시 실행 (RECEIVE_BOOT_COMPLETED)</td>
+                <td>재부팅 후 자동 보고서 알람 재등록</td>
+                <td>외부 전송 없음.</td>
+            </tr>
+            <tr>
+                <td>진동 (VIBRATE)</td>
+                <td>셔터 촉각 피드백</td>
+                <td>해당 없음.</td>
+            </tr>
+            <tr>
+                <td>네트워크 (INTERNET, ACCESS_NETWORK_STATE)</td>
+                <td>광고 송출, 쿠폰 검증, 사용권 동기화, 결제 처리</td>
+                <td>아래 1.2 항목 참조.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>1.2 서드파티 SDK를 통한 자동 수집</h3>
     <ul>
-        <li><strong>광고 및 통계 분석 서비스 (자동 수집):</strong> 광고 식별자(ADID/IDFA), 기기 모델명, 운영체제(OS) 버전, 국가 및 언어 설정, 서비스 이용 기록 및 앱 오류 로그</li>
-        <li><strong>인앱 구독 및 결제 서비스:</strong> 결제 상태 정보, 영수증 번호, 구독 기간 정보 (※ 실제 결제 처리는 구글 플레이스토어 / 애플 앱스토어의 결제 시스템을 통해 안전하게 처리되며, 개발자는 이용자의 신용카드 번호나 계좌 정보 등 금융 데이터를 직접 수집하거나 열람할 수 없습니다.)</li>
+        <li><strong>Google AdMob:</strong> 광고 식별자(AD_ID), 기기 모델·OS·언어·국가, 광고 송출·노출 통계</li>
+        <li><strong>Google Play Billing:</strong> 구독·결제 처리에 필요한 영수증, 구매 상태 (개발자는 신용카드·계좌 정보를 직접 수집·열람할 수 없음)</li>
+        <li><strong>Firebase Realtime Database:</strong> 쿠폰 코드 검증, 사용권 동기화. 기기 식별을 위해 <strong>Android ID (ANDROID_ID)</strong> 가 키로 사용됨. 데이터는 Google LLC가 운영하는 Firebase 서버(<em>asia-southeast1 / 싱가포르 리전</em>)에 저장됨.</li>
     </ul>
 
-    <h2>2. 개인정보의 수집 및 이용 목적</h2>
-    <p>수집된 정보는 다음의 목적을 위해서만 이용됩니다.</p>
+    <h2>2. 처리 목적</h2>
     <ul>
-        <li><strong>광고 제공:</strong> 사용자의 관심사 기반 맞춤형 광고 또는 일반 광고 송출 및 빈도 제어</li>
-        <li><strong>구독 결제 관리:</strong> 인앱 구독 상태 확인, 결제 및 환불 처리 등 고객 지원 제공</li>
-        <li><strong>서비스 개선:</strong> 앱의 오류 진단, 서비스 안정성 확보 및 이용 통계 분석</li>
+        <li><strong>핵심 기능 제공:</strong> 현장별 사진·동영상 정리, PDF 보고서 생성, 음성 셔터, 위젯 등</li>
+        <li><strong>광고 제공:</strong> 무료 사용자 대상 광고 송출, 광고 시청 보상(무료 사용 기간 연장)</li>
+        <li><strong>구독·쿠폰 관리:</strong> 사용권 상태 확인, 결제 및 환불 지원, 쿠폰 코드 1회 사용 검증</li>
+        <li><strong>서비스 개선:</strong> 오류 진단, 안정성 확보, 익명 이용 통계</li>
     </ul>
 
-    <h2>3. 개인정보의 공유 및 위탁 (제3자 제공)</h2>
-    <p>개발자는 이용자의 동의 없이 개인정보를 외부에 제공하지 않습니다. 다만, 정상적인 광고 송출 및 인앱 구독 결제 서비스를 제공하기 위해 아래와 같은 글로벌 전문 기업에 데이터 처리를 위탁하고 있습니다.</p>
+    <h2>3. 제3자 제공 및 처리 위탁</h2>
+    <p>개발자는 이용자의 명시적 동의 없이 개인정보를 외부에 제공하지 않습니다. 다만, 정상적인 서비스 제공을 위해 아래 글로벌 기업에 데이터 처리를 위탁합니다.</p>
 
     <table>
         <thead>
             <tr>
                 <th>제공받는 자</th>
                 <th>이용 목적</th>
-                <th>수집 항목</th>
+                <th>수집/처리 항목</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td><strong>Google LLC (AdMob / Firebase / Google Play Billing)</strong></td>
-                <td>맞춤형 광고 송출, 앱 이용 통계 분석, 안드로이드 인앱 구독 결제 처리</td>
-                <td rowspan="2">광고 식별자(ADID/IDFA), 기기 정보, 결제 영수증 및 구독 상태 데이터</td>
-            </tr>
-            <tr>
-                <td><strong>Apple Inc. (App Store In-App Purchase)</strong></td>
-                <td>iOS 인앱 구독 결제 처리 및 영수증 검증</td>
+                <td><strong>Google LLC</strong><br>(AdMob, Play Billing, Firebase Realtime Database)</td>
+                <td>광고 송출, 안드로이드 인앱 구독 결제, 쿠폰·사용권 동기화 데이터 호스팅</td>
+                <td>광고 식별자(AD_ID), 기기 모델·OS, 결제 영수증, 구독 상태, Android ID, 사용권 만료 시각</td>
             </tr>
         </tbody>
     </table>
 
-    <h2>4. 개인정보의 보유 및 파기 기간</h2>
-    <p>연동된 서드파티 서비스(Google, Apple 등)를 통해 수집된 정보는 해당 기업의 개인정보 보호정책에 따라 보유 및 파기됩니다. 개발자는 이용자의 개인정보를 자체 서버 등에 별도로 저장하거나 보유하지 않으므로, 이용자가 앱을 삭제하거나 구독을 해지할 경우 관련 이용 데이터는 자연스럽게 효력을 잃게 됩니다.</p>
-
-    <h2>5. 이용자의 권리 및 거부 방법</h2>
-    <p>이용자는 모바일 기기 설정을 통해 맞춤형 광고 수집을 거부하거나, 스토어 계정 설정을 통해 구독을 언제든지 관리 및 해지할 수 있습니다.</p>
+    <h2>4. 국외 이전</h2>
+    <p>Firebase Realtime Database에 저장되는 사용권·쿠폰 관련 데이터는 Google LLC가 운영하는 <strong>싱가포르(asia-southeast1) 리전 서버</strong>에 보관됩니다. 본 앱을 설치·사용함으로써 이용자는 위 국외 이전에 동의하는 것으로 간주됩니다.</p>
     <ul>
-        <li><strong>광고 식별자 차단:</strong> 기기 설정 &gt; 개인정보보호 &gt; 광고 &gt; 광고 식별자 재설정 또는 광고 추적 제한</li>
-        <li><strong>구독 해지 및 관리:</strong> 구글 플레이스토어 또는 애플 앱스토어 앱 열기 &gt; 계정 프로필 &gt; 결제 및 정기 결제(구독) 메뉴에서 관리</li>
+        <li>이전되는 항목: Android ID, 사용권 만료 시각, 쿠폰 사용 여부</li>
+        <li>이전되는 국가: 싱가포르 (Google Cloud)</li>
+        <li>이전 시점/방법: 사용자가 쿠폰을 등록하거나 사용권을 갱신할 때, HTTPS로 전송</li>
+        <li>보유 기간: 사용권 만료 후 1년</li>
     </ul>
 
-    <h2>6. 개인정보 보호책임자 및 문의처</h2>
-    <p>앱 내 광고 및 구독 결제와 관련하여 개인정보 관련 문의사항이나 불편사항이 있으신 경우 아래의 연락처로 연락해 주시면 성실히 답변해 드리겠습니다.</p>
+    <h2>5. 보유 및 파기</h2>
     <ul>
-        <li><strong>개발자/담당자:</strong> 조진우</li>
-        <li><strong>이메일:</strong> [egsafe9943@naver.com]</li>
+        <li><strong>음성 학습 데이터(MFCC 특징값):</strong> 사용자가 앱 설정에서 "모든 학습 데이터 지우기"를 누르거나 앱 삭제 시 즉시 파기.</li>
+        <li><strong>폴더·사진 데이터:</strong> 사용자 기기에만 존재. 사용자가 직접 삭제하거나 앱 데이터를 초기화하면 즉시 파기.</li>
+        <li><strong>Firebase 사용권·쿠폰 데이터:</strong> 사용권 만료 후 1년 보관, 이후 자동 파기. 이용자가 삭제 요청 시 즉시 파기.</li>
+        <li><strong>광고·결제 데이터:</strong> Google AdMob, Google Play의 자체 보관 정책에 따름.</li>
     </ul>
+
+    <h2>6. 이용자의 권리</h2>
+    <ul>
+        <li><strong>권한 철회:</strong> 기기 설정 → 앱 → 폴더 카메라 → 권한 에서 언제든 카메라·마이크·사진/영상·알림 권한을 해제할 수 있습니다.</li>
+        <li><strong>음성 학습 데이터 삭제:</strong> 앱 → ⚙ 설정 → 음성 셔터 학습 → "모든 학습 데이터 지우기".</li>
+        <li><strong>광고 추적 차단:</strong> 기기 설정 → 개인정보 보호 → 광고 → "광고 ID 재설정 / 광고 ID 삭제".</li>
+        <li><strong>구독 해지·관리:</strong> 구글 플레이스토어 앱 → 계정 → 결제 및 정기 결제(구독).</li>
+        <li><strong>Firebase 데이터 삭제 요청:</strong> 아래 9항의 이메일로 Android ID 또는 사용 기기를 명시해 요청하시면 7일 이내 처리합니다.</li>
+    </ul>
+
+    <h2>7. 14세 미만 아동의 개인정보</h2>
+    <p>본 앱은 14세 미만 아동을 대상으로 설계되지 않았으며, 의도적으로 아동의 개인정보를 수집하지 않습니다. 14세 미만 아동의 정보가 수집된 것이 확인될 경우, 즉시 파기합니다.</p>
+
+    <h2>8. 안전성 확보 조치</h2>
+    <ul>
+        <li>Firebase 통신은 모두 HTTPS(TLS)로 암호화됩니다.</li>
+        <li>Firebase Realtime Database에 보안 규칙을 적용하여 본인 기기 외 다른 사용자의 데이터에 접근할 수 없도록 합니다.</li>
+        <li>음성 셔터 학습은 원본 음성 파일을 저장하지 않으며, 추출된 특징값(MFCC)만 앱 내부 저장소에 저장되어 외부에서 접근할 수 없습니다.</li>
+    </ul>
+
+    <h2>9. 개인정보 보호책임자 및 문의처</h2>
+    <p>개인정보 관련 문의·삭제 요청·불편 사항이 있으신 경우 아래 연락처로 문의해 주십시오. 영업일 기준 7일 이내에 답변드립니다.</p>
+    <ul>
+        <li><strong>개인정보 보호책임자:</strong> 조진우 (개발자)</li>
+        <li><strong>이메일:</strong> <a href="mailto:egsafe9943@naver.com">egsafe9943@naver.com</a></li>
+    </ul>
+
+    <h2>10. 정책의 변경</h2>
+    <p>본 개인정보처리방침은 법령·서비스 변경에 따라 수정될 수 있습니다. 중요한 변경 사항이 있을 경우 시행일 7일 전 앱 첫 실행 다이얼로그 또는 본 페이지를 통해 공지합니다.</p>
 
     <div class="footer-text">
         <p>공고일자: 2026년 6월 26일</p>
